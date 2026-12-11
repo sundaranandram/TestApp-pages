@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TestApp README</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.5; color: #1c1c19; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    pre { background: #f4f1ea; padding: 0.8rem 1rem; overflow: auto; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 0.35rem 0.6rem; text-align: left; }
+    a { color: #0b5; }
+  </style>
+</head>
+<body>
+<h1>TestApp</h1>
+<p>Android app for trying a Google Play release. Package name: <code>com.anandram.sundar.testapp</code>.</p>
+<p>Each profile stores a typed name, a selfie, and a short recording of that name. Everything stays in the app&#x27;s private storage. The app has no internet permission.</p>
+<h2>Build a Play bundle</h2>
+<p>Requirements: JDK 17 and Android SDK 36 (this machine&#x27;s SDK is already set in <code>local.properties</code>).</p>
+<pre><code>export JAVA_HOME=/opt/homebrew/opt/openjdk@17
+./gradlew :app:bundleRelease</code></pre>
+<p>Upload this file:</p>
+<p><code>app/build/outputs/bundle/release/app-release.aab</code></p>
+<p>The upload key is <code>upload-keystore.jks</code>. Passwords and the alias <code>upload</code> are in <code>keystore.properties</code>. Both files are gitignored. Keep a copy of the keystore. Play App Signing uses it as the upload key, and you will need the same key for later updates.</p>
+<p>A debug build for a phone:</p>
+<pre><code>./gradlew :app:installDebug</code></pre>
+<h2>Store listing</h2>
+<table><tr><th>Asset</th><th>Path</th></tr><tr><td>App name</td><td>TestApp</td></tr><tr><td>Icon, 512×512</td><td><code>store-listing/icon-512.png</code></td></tr><tr><td>Feature graphic, 1024×500</td><td><code>store-listing/feature-graphic.png</code></td></tr><tr><td>Privacy policy page</td><td><code>store-listing/privacy-policy.html</code></td></tr></table>
+<p>Short description (80 characters max):</p>
+<p>Save profile photos and play a recording of each name.</p>
+<p>Full description:</p>
+<p>TestApp stores profiles on your device. Each profile has a name, a selfie, and a short recording of how the name is pronounced. Play the recording from the profile list. Long-press a profile to select profiles and delete them.</p>
+<p>Photos and recordings stay on your phone. TestApp does not use the internet.</p>
+<p>Paste this URL into Play Console as the privacy policy:</p>
+<p>https://sundaranandram.github.io/TestApp-pages/privacy-policy.html</p>
+<p>The same policy is available in the app from the info button on the profile list. This README is public at https://sundaranandram.github.io/TestApp-pages/readme.html. The app source stays in the private TestApp repository. The public site is a separate repository, <a href="https://github.com/sundaranandram/TestApp-pages">TestApp-pages</a>, and it contains only this README and the privacy policy.</p>
+<p>Declare the app as not designed for children. Play may also ask for a short video showing the camera and microphone in use.</p>
+<h2>Data safety form</h2>
+<p>The app collects data and does not share it. Collection is optional, because the empty profile list works with no data. Purpose for every type: App functionality.</p>
+<table><tr><th>Data type</th><th>Collected</th><th>Shared</th></tr><tr><td>Personal info → Name</td><td>Yes</td><td>No</td></tr><tr><td>Photos and videos → Photos</td><td>Yes</td><td>No</td></tr><tr><td>Audio → Voice or sound recordings</td><td>Yes</td><td>No</td></tr></table>
+<ul><li>Encrypted in transit: Yes. The app does not transmit user data.</li><li>Users can request deletion: Yes. Deletion is the in-app Delete action. Uninstalling the app removes the rest.</li><li>No advertising, analytics, or account data.</li></ul>
+<p>Sensitive permission declarations:</p>
+<ul><li><code>android.permission.CAMERA</code> — taking the profile selfie.</li><li><code>android.permission.RECORD_AUDIO</code> — recording the spoken name while the create screen is open.</li></ul>
+<p>Target SDK is 36, which is the Play requirement for updates after August 31, 2026. <code>versionCode</code> is 1 and <code>versionName</code> is 1.0.0. Raise <code>versionCode</code> before every later upload. If you turn on Play deobfuscation, upload <code>app/build/outputs/mapping/release/mapping.txt</code> with that release.</p>
+</body>
+</html>
