@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TestApp README</title>
+  <title>WhoAmI README</title>
   <style>
     body { font-family: Georgia, serif; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.5; color: #1c1c19; }
     code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -14,8 +14,8 @@
   </style>
 </head>
 <body>
-<h1>TestApp</h1>
-<p>Android app for trying a Google Play release. Package name: <code>com.anandram.sundar.testapp</code>.</p>
+<h1>WhoAmI</h1>
+<p>Android app for trying a Google Play release. The Play listing name is WhoAmI. The package name stays <code>com.anandram.sundar.testapp</code>.</p>
 <p>Each profile stores a typed name, a photo, a short recording of that name, and optional notes. A photo can come from the front camera, the back camera, or the gallery, and it can be cropped or rotated later. Notes can be written, recorded, or both, including after the profile has been saved. Identify compares a new camera photo or a short recording with the saved profiles and shows the closest match. Everything stays in the app's private storage. The app has no internet permission.</p>
 <h2>Build a Play bundle</h2>
 <p>Requirements: JDK 17 and Android SDK 36 (this machine's SDK is already set in <code>local.properties</code>).</p>
@@ -27,13 +27,13 @@
 <p>A debug build for a phone:</p>
 <pre><code>./gradlew :app:installDebug</code></pre>
 <h2>Store listing</h2>
-<table><tr><th>Asset</th><th>Path</th></tr><tr><td>App name</td><td>TestApp</td></tr><tr><td>Icon, 512×512</td><td><code>store-listing/icon-512.png</code></td></tr><tr><td>Feature graphic, 1024×500</td><td><code>store-listing/feature-graphic.png</code></td></tr><tr><td>Privacy policy page</td><td><code>store-listing/privacy-policy.html</code></td></tr></table>
+<table><tr><th>Asset</th><th>Path</th></tr><tr><td>App name</td><td>WhoAmI</td></tr><tr><td>Icon, 512×512</td><td><code>store-listing/icon-512.png</code></td></tr><tr><td>Feature graphic, 1024×500</td><td><code>store-listing/feature-graphic.png</code></td></tr><tr><td>Privacy policy page</td><td><code>store-listing/privacy-policy.html</code></td></tr></table>
 <p>Short description (80 characters max):</p>
 <p>Save profiles and identify a person from a photo or voice.</p>
 <p>Full description:</p>
-<p>TestApp stores profiles on your device. Each profile has a name, a photo, and a short recording of how the name is pronounced. The photo can come from the front camera, the back camera, or the gallery. Open a profile to crop or rotate the photo, replace it, and add written or recorded notes.</p>
+<p>WhoAmI stores profiles on your device. Each profile has a name, a photo, and a short recording of how the name is pronounced. The photo can come from the front camera, the back camera, or the gallery. Open a profile to crop or rotate the photo, replace it, and add written or recorded notes.</p>
 <p>Play the name recording from the profile list. Long-press a profile to select profiles and delete them. Identify takes a new photo or a short recording and matches it with the profiles saved on the phone.</p>
-<p>Photos, recordings, and notes stay on your phone. Identify compares a new photo or recording with saved profiles on the device. TestApp does not use the internet.</p>
+<p>Photos, recordings, and notes stay on your phone. Identify compares a new photo or recording with saved profiles on the device. WhoAmI does not use the internet.</p>
 <p>Paste this URL into Play Console as the privacy policy:</p>
 <p>https://sundaranandram.github.io/TestApp-pages/privacy-policy.html</p>
 <p>The same policy is available in the app from the info button on the profile list. This README is public at https://sundaranandram.github.io/TestApp-pages/readme.html. The app source stays in the private TestApp repository. The public site is a separate repository, <a href="https://github.com/sundaranandram/TestApp-pages">TestApp-pages</a>, and it contains only this README and the privacy policy.</p>

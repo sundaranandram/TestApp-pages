@@ -1,6 +1,6 @@
-# TestApp
+# WhoAmI
 
-Android app for trying a Google Play release. Package name: `com.anandram.sundar.testapp`.
+Android app for trying a Google Play release. The Play listing name is WhoAmI. The package name stays `com.anandram.sundar.testapp`.
 
 Each profile stores a typed name, a photo, a short recording of that name, and optional notes. A photo can come from the front camera, the back camera, or the gallery, and it can be cropped or rotated later. Notes can be written, recorded, or both, including after the profile has been saved. Identify compares a new camera photo or a short recording with the saved profiles and shows the closest match. Everything stays in the app's private storage. The app has no internet permission.
 
@@ -29,7 +29,7 @@ A debug build for a phone:
 
 | Asset | Path |
 | --- | --- |
-| App name | TestApp |
+| App name | WhoAmI |
 | Icon, 512×512 | `store-listing/icon-512.png` |
 | Feature graphic, 1024×500 | `store-listing/feature-graphic.png` |
 | Privacy policy page | `store-listing/privacy-policy.html` |
@@ -40,11 +40,11 @@ Save profiles and identify a person from a photo or voice.
 
 Full description:
 
-TestApp stores profiles on your device. Each profile has a name, a photo, and a short recording of how the name is pronounced. The photo can come from the front camera, the back camera, or the gallery. Open a profile to crop or rotate the photo, replace it, and add written or recorded notes.
+WhoAmI stores profiles on your device. Each profile has a name, a photo, and a short recording of how the name is pronounced. The photo can come from the front camera, the back camera, or the gallery. Open a profile to crop or rotate the photo, replace it, and add written or recorded notes.
 
 Play the name recording from the profile list. Long-press a profile to select profiles and delete them. Identify takes a new photo or a short recording and matches it with the profiles saved on the phone.
 
-Photos, recordings, and notes stay on your phone. Identify compares a new photo or recording with saved profiles on the device. TestApp does not use the internet.
+Photos, recordings, and notes stay on your phone. Identify compares a new photo or recording with saved profiles on the device. WhoAmI does not use the internet.
 
 Paste this URL into Play Console as the privacy policy:
 
