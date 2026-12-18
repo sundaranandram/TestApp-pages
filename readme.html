@@ -16,9 +16,9 @@
 <body>
 <h1>TestApp</h1>
 <p>Android app for trying a Google Play release. Package name: <code>com.anandram.sundar.testapp</code>.</p>
-<p>Each profile stores a typed name, a selfie, and a short recording of that name. Everything stays in the app&#x27;s private storage. The app has no internet permission.</p>
+<p>Each profile stores a typed name, a photo, a short recording of that name, and optional notes. A photo can come from the front camera, the back camera, or the gallery, and it can be cropped or rotated later. Notes can be written, recorded, or both, including after the profile has been saved. Identify compares a new camera photo or a short recording with the saved profiles and shows the closest match. Everything stays in the app's private storage. The app has no internet permission.</p>
 <h2>Build a Play bundle</h2>
-<p>Requirements: JDK 17 and Android SDK 36 (this machine&#x27;s SDK is already set in <code>local.properties</code>).</p>
+<p>Requirements: JDK 17 and Android SDK 36 (this machine's SDK is already set in <code>local.properties</code>).</p>
 <pre><code>export JAVA_HOME=/opt/homebrew/opt/openjdk@17
 ./gradlew :app:bundleRelease</code></pre>
 <p>Upload this file:</p>
@@ -29,20 +29,25 @@
 <h2>Store listing</h2>
 <table><tr><th>Asset</th><th>Path</th></tr><tr><td>App name</td><td>TestApp</td></tr><tr><td>Icon, 512×512</td><td><code>store-listing/icon-512.png</code></td></tr><tr><td>Feature graphic, 1024×500</td><td><code>store-listing/feature-graphic.png</code></td></tr><tr><td>Privacy policy page</td><td><code>store-listing/privacy-policy.html</code></td></tr></table>
 <p>Short description (80 characters max):</p>
-<p>Save profile photos and play a recording of each name.</p>
+<p>Save profiles and identify a person from a photo or voice.</p>
 <p>Full description:</p>
-<p>TestApp stores profiles on your device. Each profile has a name, a selfie, and a short recording of how the name is pronounced. Play the recording from the profile list. Long-press a profile to select profiles and delete them.</p>
-<p>Photos and recordings stay on your phone. TestApp does not use the internet.</p>
+<p>TestApp stores profiles on your device. Each profile has a name, a photo, and a short recording of how the name is pronounced. The photo can come from the front camera, the back camera, or the gallery. Open a profile to crop or rotate the photo, replace it, and add written or recorded notes.</p>
+<p>Play the name recording from the profile list. Long-press a profile to select profiles and delete them. Identify takes a new photo or a short recording and matches it with the profiles saved on the phone.</p>
+<p>Photos, recordings, and notes stay on your phone. Identify compares a new photo or recording with saved profiles on the device. TestApp does not use the internet.</p>
 <p>Paste this URL into Play Console as the privacy policy:</p>
 <p>https://sundaranandram.github.io/TestApp-pages/privacy-policy.html</p>
 <p>The same policy is available in the app from the info button on the profile list. This README is public at https://sundaranandram.github.io/TestApp-pages/readme.html. The app source stays in the private TestApp repository. The public site is a separate repository, <a href="https://github.com/sundaranandram/TestApp-pages">TestApp-pages</a>, and it contains only this README and the privacy policy.</p>
-<p>Declare the app as not designed for children. Play may also ask for a short video showing the camera and microphone in use.</p>
+<p>Declare the app as not designed for children. Play may also ask for a short video showing the camera and microphone in use, including taking a profile photo and recording a name.</p>
 <h2>Data safety form</h2>
 <p>The app collects data and does not share it. Collection is optional, because the empty profile list works with no data. Purpose for every type: App functionality.</p>
-<table><tr><th>Data type</th><th>Collected</th><th>Shared</th></tr><tr><td>Personal info → Name</td><td>Yes</td><td>No</td></tr><tr><td>Photos and videos → Photos</td><td>Yes</td><td>No</td></tr><tr><td>Audio → Voice or sound recordings</td><td>Yes</td><td>No</td></tr></table>
-<ul><li>Encrypted in transit: Yes. The app does not transmit user data.</li><li>Users can request deletion: Yes. Deletion is the in-app Delete action. Uninstalling the app removes the rest.</li><li>No advertising, analytics, or account data.</li></ul>
+<table><tr><th>Data type</th><th>Collected</th><th>Shared</th></tr><tr><td>Personal info → Name</td><td>Yes</td><td>No</td></tr><tr><td>Photos and videos → Photos</td><td>Yes</td><td>No</td></tr><tr><td>Audio → Voice or sound recordings</td><td>Yes</td><td>No</td></tr><tr><td>Other user-generated content → Other user-generated content</td><td>Yes</td><td>No</td></tr></table>
+<p>Photos include camera captures and photos chosen from the gallery. Voice recordings include the spoken name, voice notes, and the short clip used by Identify. Written notes are other user-generated content.</p>
+<ul><li>Encrypted in transit: Yes. The app does not transmit user data.</li><li>Users can request deletion: Yes. Deletion is the in-app Delete action for profiles and notes. Uninstalling the app removes the rest.</li><li>No advertising, analytics, or account data.</li><li>Identify uses a new photo or short recording only to compare it with saved profiles. That capture is not saved as a new profile.</li></ul>
 <p>Sensitive permission declarations:</p>
-<ul><li><code>android.permission.CAMERA</code> — taking the profile selfie.</li><li><code>android.permission.RECORD_AUDIO</code> — recording the spoken name while the create screen is open.</li></ul>
-<p>Target SDK is 36, which is the Play requirement for updates after August 31, 2026. <code>versionCode</code> is 1 and <code>versionName</code> is 1.0.0. Raise <code>versionCode</code> before every later upload. If you turn on Play deobfuscation, upload <code>app/build/outputs/mapping/release/mapping.txt</code> with that release.</p>
+<ul><li><code>android.permission.CAMERA</code> — taking or replacing a profile photo, and capturing a photo for Identify.</li><li><code>android.permission.RECORD_AUDIO</code> — recording the spoken name, a voice note, or a short clip for Identify, and only while that screen is open.</li></ul>
+<p>The gallery uses the system photo picker. The app does not request broad photo-library access.</p>
+<p>Target SDK is 36, which is the Play requirement for updates after August 31, 2026. <code>versionCode</code> is 2 and <code>versionName</code> is 1.1.0. Raise <code>versionCode</code> before every later upload. If you turn on Play deobfuscation, upload <code>app/build/outputs/mapping/release/mapping.txt</code> with that release.</p>
+<p>Identify runs entirely on the phone. The app still has no internet permission, and the models are packaged in the app.</p>
+<p>The bundled models are YuNet (MIT), AuraFace-v1 (Apache License 2.0, trained by fal on commercially usable data), and a LibriSpeech speaker encoder (Apache License 2.0 weights; LibriSpeech is CC BY 4.0). The runtimes are ONNX Runtime (MIT) and LiteRT (Apache License 2.0). None of these licenses limits the app to research or non-commercial use. Attribution and license texts are in <code>licenses/</code> and are packaged in the app. The earlier MobileFaceNet and VoxCeleb speaker models are not included, because those training sets carry research or non-commercial limits.</p>
 </body>
 </html>
